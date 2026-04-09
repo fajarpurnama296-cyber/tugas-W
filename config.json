@@ -1,0 +1,164 @@
+{
+  "projectName": "GEH KOPI - Modern Coffee Order System",
+  "description": "Website pemesanan kopi premium dengan desain modern, dark mode, reward system, dan payment integration",
+  "version": "1.0.0",
+  "author": "Development Team",
+  "license": "All Rights Reserved",
+  
+  "projectStructure": {
+    "root": "Cafe2/",
+    "files": {
+      "index.html": "Main HTML file",
+      "README.md": "Project documentation"
+    },
+    "folders": {
+      "css": {
+        "style.css": "Main stylesheet (all styles)"
+      },
+      "js": {
+        "script.js": "Main JavaScript (all functionality)"
+      },
+      "assets": {
+        "images": "Menu images folder",
+        "videos": "Hero section videos folder"
+      }
+    }
+  },
+
+  "colorScheme": {
+    "primary": "#121212",
+    "secondary": "#1e1e1e",
+    "accent": "#d4af37",
+    "accentAlt": "#b8860b",
+    "light": "#f5f5f5",
+    "text": "#ffffff",
+    "textDark": "#121212"
+  },
+
+  "typography": {
+    "headers": "Playfair Display (Serif)",
+    "body": "Montserrat / Inter (Sans-serif)"
+  },
+
+  "features": [
+    "Hero Section dengan video background",
+    "Menu Gallery dengan filtering",
+    "Shopping Cart dengan side-bar",
+    "Coffee Customizer (susu, kemanisan, shot)",
+    "Queue Status tracking real-time",
+    "Rewards Program dengan poin",
+    "Multiple Payment Methods",
+    "Dark Mode Toggle",
+    "Responsive Design",
+    "Member Registration"
+  ],
+
+  "sections": {
+    "hero": {
+      "content": "Judul + Subtitle + CTA Button",
+      "background": "Video sinematik",
+      "animation": "Fade-in effects"
+    },
+    "menu": {
+      "content": "Gallery dengan filter kategori",
+      "categories": ["Espresso", "Seduh Manual", "Mocktail", "Camilan"],
+      "interaction": "Klik untuk detail, modal dengan customizer"
+    },
+    "order": {
+      "methods": ["Dine-In", "Pick-Up", "WhatsApp"],
+      "flow": "Select method → Cart → Checkout → Payment"
+    },
+    "queue": {
+      "input": "Input nomor pesanan",
+      "output": "Status timeline dengan animasi"
+    },
+    "rewards": {
+      "features": ["Points tracking", "Tier system", "Rewards marketplace"]
+    }
+  },
+
+  "dataStructures": {
+    "menuItem": {
+      "id": "number",
+      "name": "string",
+      "category": "enum[espresso|manual|mocktail|snacks]",
+      "description": "string",
+      "price": "number",
+      "image": "string (URL)"
+    },
+    "cartItem": {
+      "id": "unique identifier",
+      "menuItem": "full menu item",
+      "quantity": "number",
+      "customization": {
+        "milk": "string",
+        "sweetness": "string",
+        "shot": "string"
+      }
+    },
+    "user": {
+      "name": "string",
+      "email": "string",
+      "phone": "string",
+      "points": "number",
+      "tier": "string[Member Baru|Silver Member|Gold Member]"
+    }
+  },
+
+  "jsVariables": [
+    "menuData (array) - Semua menu items",
+    "rewardsData (array) - Semua reward items",
+    "cart (array) - Shopping cart items",
+    "userPoints (number) - User reward points",
+    "userTier (string) - User membership tier",
+    "selectedMenuItem (object) - Current selected item",
+    "selectedCustomization (object) - Customization options"
+  ],
+
+  "jsKeyFunctions": [
+    "formatPrice() - Format harga ke IDR",
+    "showModal() / closeModal() - Modal management",
+    "renderMenuItems() - Render menu gallery",
+    "openMenuDetail() - Open menu detail modal",
+    "updateCart() - Update cart display",
+    "updateRewardsSection() - Update rewards UI",
+    "showNotification() - Show toast notification"
+  ],
+
+  "cssClasses": {
+    "buttons": ["btn-primary", "btn-secondary", "btn-cart", "btn-theme"],
+    "cards": ["menu-card", "order-method-card", "reward-item"],
+    "sections": ["hero", "menu-section", "order-section", "rewards-section"],
+    "modals": ["modal", "modal-overlay", "modal-content"],
+    "utilities": ["active", "selected", "empty-message"]
+  },
+
+  "responsiveBreakpoints": {
+    "desktop": "1024px+",
+    "tablet": "768px - 1023px",
+    "mobile": "480px - 767px",
+    "small": "< 480px"
+  },
+
+  "performance": {
+    "notes": [
+      "CSS variables untuk theme switching yang cepat",
+      "Vanilla JS tanpa library dependencies",
+      "LocalStorage untuk preferences",
+      "Efficient DOM manipulation"
+    ],
+    "improvements": [
+      "Add image lazy loading",
+      "Minify CSS dan JS untuk production",
+      "Service worker untuk offline support",
+      "Optimize images dengan WebP format"
+    ]
+  },
+
+  "customization": {
+    "addMenuItems": "Edit menuData array di script.js",
+    "changeColors": "Edit CSS variables di style.css",
+    "modifyRewards": "Edit rewardsData array di script.js",
+    "updateContact": "Edit footer content di index.html"
+  }
+}

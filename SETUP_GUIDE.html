@@ -1,0 +1,356 @@
+<!-- Panduan Setup & Customization GEH KOPI Website -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GEH KOPI - Setup Guide</title>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #121212;
+            color: #ffffff;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 { color: #d4af37; }
+        code {
+            background: #1e1e1e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d4af37;
+        }
+        .section {
+            background: #1e1e1e;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+        }
+        .step {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        .tip {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid #4caf50;
+            padding: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏠 GEH KOPI - Setup & Customization Guide</h1>
+
+    <div class="section">
+        <h2>📦 Quick Start</h2>
+        <div class="step">
+            <h3>1. Upload ke Web Server</h3>
+            <code>cp -r Cafe2/ /xampp/htdocs/</code>
+            <p>atau upload seluruh folder ke hosting Anda via FTP</p>
+        </div>
+        <div class="step">
+            <h3>2. Akses Website</h3>
+            <code>http://localhost/Cafe2/</code> (untuk localhost)
+            <br>
+            atau <code>http://yourdomain.com/Cafe2/</code> (untuk production)
+        </div>
+        <div class="step">
+            <h3>3. Selesai!</h3>
+            <p>Website sudah siap digunakan. Silakan lakukan kustomisasi sesuai kebutuhan.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎨 Customization - Warna & Design</h2>
+        
+        <div class="step">
+            <h3>Mengubah Warna Brand</h3>
+            <p>Edit file <code>css/style.css</code> bagian CSS Variables (baris 1-30):</p>
+            <code>
+--color-primary: #121212;   /* Ubah warna utama */<br>
+--color-accent: #d4af37;    /* Ubah warna accent (gold) */<br>
+--shadow-glow: 0 0 20px rgba(212, 175, 55, 0.3); /* Ubah glow effect */
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Mengubah Font</h3>
+            <p>Edit di <code>css/style.css</code>:</p>
+            <code>
+--font-serif: 'Font Baru', serif;   /* Header fonts */<br>
+--font-sans: 'Font Baru', sans-serif; /* Body fonts */
+            </code>
+            <p><strong>Catatan:</strong> Pastikan font sudah di-import dari Google Fonts di <code>index.html</code></p>
+        </div>
+
+        <div class="tip">
+            💡 Tip: Gunakan color picker online (seperti colorpicker.com) untuk memilih warna yang tepat
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>☕ Customization - Menu Items</h2>
+        
+        <div class="step">
+            <h3>Menambah Menu Baru</h3>
+            <p>Edit file <code>js/script.js</code> - temukan array <code>menuData</code> dan tambahkan:</p>
+            <code>
+{<br>
+  &nbsp;&nbsp;id: 16,<br>
+  &nbsp;&nbsp;name: "Nama Kopi",<br>
+  &nbsp;&nbsp;category: "espresso", // atau: manual, mocktail, snacks<br>
+  &nbsp;&nbsp;description: "Deskripsi singkat",<br>
+  &nbsp;&nbsp;price: 35000,<br>
+  &nbsp;&nbsp;image: "https://link-gambar.jpg"<br>
+}
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Mengubah Harga Menu</h3>
+            <p>Cari item di <code>menuData</code> dan ubah nilai <code>price</code></p>
+        </div>
+
+        <div class="step">
+            <h3>Mengganti Gambar Menu</h3>
+            <p>Update property <code>image</code> dengan URL gambar baru</p>
+            <p><strong>Rekomendasi:</strong> Gunakan format JPEG/PNG, ukuran ~250x200px</p>
+        </div>
+
+        <div class="tip">
+            📸 Tip: Upload gambar ke hosting (Imgur, Cloudinary) dan gunakan URL publik
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🏆 Customization - Rewards System</h2>
+        
+        <div class="step">
+            <h3>Menambah Reward Item</h3>
+            <p>Edit <code>js/script.js</code> - temukan <code>rewardsData</code> dan tambahkan:</p>
+            <code>
+{<br>
+  &nbsp;&nbsp;id: 5,<br>
+  &nbsp;&nbsp;name: "Diskon 50%",<br>
+  &nbsp;&nbsp;points: 500,<br>
+  &nbsp;&nbsp;icon: "fa-star" // Font Awesome icon<br>
+}
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Mengubah Sistem Poin</h3>
+            <p>Di <code>js/script.js</code>, cari function <code>confirmPaymentBtn.addEventListener</code></p>
+            <p>Edit baris: <code>userPoints += Math.floor(total / 10000);</code></p>
+            <p>Angka 10000 = setiap Rp 10.000 = 1 poin</p>
+        </div>
+
+        <div class="step">
+            <h3>Mengubah Tier Membership</h3>
+            <p>Edit function <code>updateRewardsSection()</code> di <code>js/script.js</code></p>
+            <code>
+if (userPoints >= 500) {<br>
+  &nbsp;&nbsp;userTier = 'Gold Member'; // Ubah nama & threshold<br>
+}
+            </code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📱 Customization - Contact & Social</h2>
+        
+        <div class="step">
+            <h3>Update WhatsApp Link</h3>
+            <p>Di <code>index.html</code>, cari:</p>
+            <code>href="https://wa.me/your_number"</code>
+            <p>Ganti dengan nomor WhatsApp Anda (contoh: 62812345678)</p>
+        </div>
+
+        <div class="step">
+            <h3>Update Contact Information</h3>
+            <p>Di <code>index.html</code>, temukan section <code>&lt;footer&gt;</code> dan update:</p>
+            <code>
++62 XXX-XXXX-XXXX → Nomor telepon Anda<br>
+info@gehkopi.com → Email Anda<br>
+Jam operasional sesuai kebutuhan
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Update Social Media</h3>
+            <p>Di footer section, update social links:</p>
+            <code>
+&lt;a href="https://instagram.com/youraccount"&gt;<br>
+&lt;a href="https://tiktok.com/@youraccount"&gt;<br>
+&lt;a href="https://facebook.com/yourpage"&gt;
+            </code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💳 Customization - Payment Methods</h2>
+        
+        <div class="step">
+            <h3>Mengubah Payment Methods yang Tersedia</h3>
+            <p>Di <code>index.html</code>, cari section Payment modal dan update tombol:</p>
+            <code>
+&lt;button class="payment-method" data-method="qris"&gt;<br>
+&nbsp;&nbsp;&lt;i class="fas fa-qrcode"&gt;&lt;/i&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;QRIS&lt;/span&gt;<br>
+&lt;/button&gt;
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Integrasi Payment Gateway</h3>
+            <p>Edit function <code>confirmPaymentBtn.addEventListener</code> di <code>js/script.js</code></p>
+            <p>Tambahkan API call sesuai payment provider (Midtrans, Stripe, dll)</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🌙 Dark Mode Customization</h2>
+        
+        <div class="step">
+            <h3>Mengubah Tema Default</h3>
+            <p>Di <code>js/script.js</code>, cari:</p>
+            <code>const currentTheme = localStorage.getItem('theme') || 'dark';</code>
+            <p>Ubah <code>'dark'</code> menjadi <code>'light'</code> jika ingin light mode default</p>
+        </div>
+
+        <div class="step">
+            <h3>Customize Light Mode Colors</h3>
+            <p>Di <code>css/style.css</code>, cari <code>body.light-mode</code> dan update:</p>
+            <code>
+body.light-mode {<br>
+  &nbsp;&nbsp;--bg-primary: #f0f0f0; /* Ubah warna bg */<br>
+  &nbsp;&nbsp;--text-primary: #333333; /* Ubah warna text */<br>
+}
+            </code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Advanced Customization</h2>
+        
+        <div class="step">
+            <h3>Mengubah Breakpoints Responsive</h3>
+            <p>Di <code>css/style.css</code>, cari <code>@media</code> queries dan ubah nilai:</p>
+            <code>
+@media (max-width: 768px) { /* Tablet breakpoint */<br>
+&nbsp;&nbsp;/* Styles di sini */<br>
+}
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Menambah Custom Animations</h3>
+            <p>Di <code>css/style.css</code>, tambahkan keyframes baru:</p>
+            <code>
+@keyframes customName {<br>
+  &nbsp;&nbsp;from { opacity: 0; }<br>
+  &nbsp;&nbsp;to { opacity: 1; }<br>
+}
+            </code>
+        </div>
+
+        <div class="step">
+            <h3>Mengubah Spacing System</h3>
+            <p>Di <code>css/style.css</code> CSS variables, update:</p>
+            <code>
+--spacing-sm: 1rem;   /* Ubah ukuran */<br>
+--spacing-lg: 2rem;
+            </code>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Optimization Tips</h2>
+        
+        <div class="step">
+            <h3>Optimasi Gambar</h3>
+            <ul>
+                <li>Gunakan format JPEG atau WebP</li>
+                <li>Kompres gambar (TinyPNG, ImageOptim)</li>
+                <li>Target ukuran: 100KB per gambar max</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Performance Best Practices</h3>
+            <ul>
+                <li>Minify CSS dan JS untuk production</li>
+                <li>Gunakan CDN untuk Font Awesome dan Google Fonts</li>
+                <li>Enable gzip compression di server</li>
+                <li>Add caching headers untuk static files</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>SEO Optimization</h3>
+            <ul>
+                <li>Update meta description di index.html</li>
+                <li>Add meta keywords</li>
+                <li>Ensure proper heading hierarchy (h1, h2, h3)</li>
+                <li>Add alt text untuk semua gambar</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔒 Security Checklist</h2>
+        
+        <div class="step">
+            <ul>
+                <li>✅ Clear sensitive info (WhatsApp, email) sebelum sharing</li>
+                <li>✅ Validate form inputs sebelum submit</li>
+                <li>✅ Encrypt payment data (gunakan HTTPS)</li>
+                <li>✅ Regular backup seluruh codebase</li>
+                <li>✅ Test website di berbagai browser</li>
+                <li>✅ Test responsive design di mobile devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📞 Troubleshooting</h2>
+        
+        <div class="step">
+            <h3>Modal/Popup tidak muncul?</h3>
+            <p>Pastikan <code>&lt;div id="modalOverlay"&gt;</code> ada di HTML dan modal ID sesuai</p>
+        </div>
+
+        <div class="step">
+            <h3>Harga tidak terhitung?</h3>
+            <p>Pastikan setiap menu item punya property <code>price</code> dengan tipe number</p>
+        </div>
+
+        <div class="step">
+            <h3>Dark mode tidak menyimpan preference?</h3>
+            <p>Check browser localStorage - clear cache dan coba lagi</p>
+        </div>
+
+        <div class="step">
+            <h3>Gambar menu tidak muncul?</h3>
+            <p>Check URL gambar - pastikan akses public dan format valid</p>
+        </div>
+    </div>
+
+    <hr style="border: 1px solid #d4af37; margin: 40px 0;">
+    
+    <p style="text-align: center; color: #d4af37;">
+        <strong>Dibuat dengan ❤️ untuk GEH KOPI</strong><br>
+        Ritual Kopi, Gaya Modern
+    </p>
+
+    <p style="text-align: center; color: #999; font-size: 12px;">
+        Last Updated: 2024 | Version 1.0.0
+    </p>
+</body>
+</html>

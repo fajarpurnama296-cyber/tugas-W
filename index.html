@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geh Kopi - Ritual Kopi, Gaya Modern</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <span>GEH KOPI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link">Beranda</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#order" class="nav-link">Pesan</a>
+                <a href="#rewards" class="nav-link">Rewards</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-theme" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn-cart" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Ritual Kopi, Gaya Modern.</h1>
+            <p class="hero-subtitle">Nikmati cita rasa premium dengan sentuhan inovasi modern</p>
+            <button class="btn-primary btn-cta" id="ctaBtn">
+                <span>Pesan Sekarang</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="assets/videos/coffee-hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+    </section>
+
+    <!-- Menu Gallery Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2>Menu Pilihan</h2>
+            <p>Jelajahi koleksi kopi premium kami</p>
+        </div>
+
+        <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="espresso">Espresso</button>
+            <button class="filter-btn" data-filter="manual">Seduh Manual</button>
+            <button class="filter-btn" data-filter="mocktail">Mocktail</button>
+            <button class="filter-btn" data-filter="snacks">Camilan</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items akan ditambahkan via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Order System Section -->
+    <section id="order" class="order-section">
+        <div class="section-header">
+            <h2>Pesan Sekarang</h2>
+            <p>Pilih metode pemesanan Anda</p>
+        </div>
+
+        <div class="order-methods">
+            <div class="order-method-card">
+                <div class="method-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Makan di Tempat</h3>
+                <p>Pesan langsung dari meja via QR Code</p>
+                <button class="btn-secondary" id="dineInBtn">Mulai</button>
+            </div>
+
+            <div class="order-method-card">
+                <div class="method-icon">
+                    <i class="fas fa-house"></i>
+                </div>
+                <h3>Pesan Untuk Nanti</h3>
+                <p>Pesan sekarang, ambil kapan saja</p>
+                <button class="btn-secondary" id="pickupBtn">Mulai</button>
+            </div>
+
+            <div class="order-method-card">
+                <div class="method-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Kontak Whatsapp</h3>
+                <p>Hubungi kami untuk pemesanan khusus</p>
+                <a href="https://wa.me/your_number" class="btn-secondary" target="_blank">Chat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Queue Status Section -->
+    <section id="queue" class="queue-section">
+        <div class="section-header">
+            <h2>Status Antrian</h2>
+            <p>Pantau pesanan Anda secara real-time</p>
+        </div>
+
+        <div class="queue-container">
+            <div class="queue-input">
+                <input type="text" id="orderNumberInput" placeholder="Masukkan nomor pesanan..." class="input-field">
+                <button class="btn-primary" id="checkQueueBtn">Cek Status</button>
+            </div>
+            <div class="queue-status" id="queueStatus">
+                <!-- Status akan ditampilkan di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section id="rewards" class="rewards-section">
+        <div class="section-header">
+            <h2>GEH Rewards</h2>
+            <p>Kumpulkan poin & tukar dengan diskon</p>
+        </div>
+
+        <div class="rewards-container">
+            <div class="rewards-card">
+                <div class="rewards-header">
+                    <h3>Akun Anda</h3>
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="points-display">
+                    <div class="points-circle">
+                        <span class="points-value" id="pointsValue">0</span>
+                        <span class="points-label">Poin</span>
+                    </div>
+                    <div class="loyalty-tier">
+                        <p class="tier-name" id="tierName">Member Baru</p>
+                        <p class="tier-description">Kumpulkan poin untuk naik tier</p>
+                    </div>
+                </div>
+
+                <div class="register-section" id="registerSection">
+                    <button class="btn-primary" id="registerBtn">Daftar Member</button>
+                </div>
+            </div>
+
+            <div class="rewards-offers">
+                <h3>Penawaran Eksklusif</h3>
+                <div class="rewards-grid" id="rewardsGrid">
+                    <!-- Reward items akan ditambahkan via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="btn-close" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p class="empty-message">Keranjang belanja Anda kosong</p>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row discount">
+                <span>Diskon:</span>
+                <span id="discount">Rp 0</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">Rp 0</span>
+            </div>
+        </div>
+
+        <div class="cart-actions">
+            <button class="btn-primary" id="checkoutBtn">Lanjut ke Pembayaran</button>
+        </div>
+    </div>
+
+    <!-- Modal - Menu Detail -->
+    <div class="modal" id="menuModal">
+        <div class="modal-content">
+            <button class="btn-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="Menu Item">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-category" id="modalCategory"></p>
+                    <p class="modal-description" id="modalDescription"></p>
+                    
+                    <div class="customizer">
+                        <h3>Sesuaikan Pesanan</h3>
+                        
+                        <div class="customizer-group">
+                            <label>Jenis Susu</label>
+                            <div class="options">
+                                <button class="option-btn active" data-milk="regular">Regular</button>
+                                <button class="option-btn" data-milk="oat">Oat</button>
+                                <button class="option-btn" data-milk="almond">Almond</button>
+                                <button class="option-btn" data-milk="soy">Kedelai</button>
+                            </div>
+                        </div>
+
+                        <div class="customizer-group">
+                            <label>Tingkat Kemanisan</label>
+                            <div class="options">
+                                <button class="option-btn" data-sweetness="less">Kurang</button>
+                                <button class="option-btn active" data-sweetness="normal">Normal</button>
+                                <button class="option-btn" data-sweetness="more">Lebih</button>
+                            </div>
+                        </div>
+
+                        <div class="customizer-group">
+                            <label>Tambahan Shot</label>
+                            <div class="options">
+                                <button class="option-btn active" data-shot="0">Tidak</button>
+                                <button class="option-btn" data-shot="1">+1 Shot</button>
+                                <button class="option-btn" data-shot="2">+2 Shot</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-price">
+                        <span id="modalPrice" class="price"></span>
+                    </div>
+
+                    <button class="btn-primary btn-add-cart" id="addToCartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal - Payment -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <button class="btn-close" id="closePayment">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <h2>Pilih Metode Pembayaran</h2>
+                
+                <div class="payment-methods">
+                    <button class="payment-method" data-method="qris">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QRIS</span>
+                    </button>
+                    <button class="payment-method" data-method="gopay">
+                        <i class="fas fa-wallet"></i>
+                        <span>GoPay</span>
+                    </button>
+                    <button class="payment-method" data-method="dana">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Dana</span>
+                    </button>
+                    <button class="payment-method" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Kartu Kredit</span>
+                    </button>
+                    <button class="payment-method" data-method="transfer">
+                        <i class="fas fa-money-check"></i>
+                        <span>Transfer Bank</span>
+                    </button>
+                </div>
+
+                <div class="payment-summary">
+                    <p>Total Pembayaran: <strong id="paymentTotal">Rp 0</strong></p>
+                </div>
+
+                <button class="btn-primary" id="confirmPaymentBtn">Konfirmasi Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal - Member Registration -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="btn-close" id="closeRegister">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <h2>Daftar Member GEH Rewards</h2>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <input type="text" class="input-field" id="nameInput" placeholder="Nama Lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="input-field" id="emailInput" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="input-field" id="phoneInput" placeholder="Nomor WhatsApp" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Daftar Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GEH KOPI</h3>
+                <p>Ritual Kopi, Gaya Modern</p>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <p><i class="fas fa-phone"></i> +62 XXX-XXXX-XXXX</p>
+                <p><i class="fas fa-envelope"></i> info@gehkopi.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Jam Operasional</h4>
+                <p>Senin - Jumat: 07:00 - 21:00</p>
+                <p>Sabtu - Minggu: 08:00 - 22:00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GEH KOPI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Overlay untuk modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
